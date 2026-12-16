@@ -412,6 +412,7 @@ class Detector:
             x1, y1, x2, y2 = map(int, v["box"])
             cv2.rectangle(out, (x1, y1), (x2, y2), YELLOW, th + 1)
             _label(out, f"{v['label'].upper()} {v['conf']:.0%}", (x1, y1), YELLOW, fs, th)
+        label_blocks = []
         for p in res.persons:
             col = RED if p.violations else GREEN
             x1, y1, x2, y2 = map(int, p.box)
@@ -436,11 +437,53 @@ class Detector:
                 lines.append("x NEAR MACHINERY")
             if "no_harness_at_height" in p.violations:
                 lines.append("x NO HARNESS AT HEIGHT")
-            yy = y1
+            label_blocks.append((p.box, lines, col))
+        occupied = [p.box for p in res.persons] + [v["box"] for v in res.vehicles]
+        for box, lines, col in label_blocks:
+            rect, label_fs = _place_labels(lines, box, occupied, w, h, fs, th)
+            occupied.append(rect)
+            xx, yy = rect[:2]
             for i, line in enumerate(lines):
                 c = col if i == 0 else (RED if line.startswith("x") else GREEN)
-                yy = _label(out, line, (x1, yy if i == 0 else yy), c, fs, th, below=i > 0)
+                yy = _label(out, line, (xx, yy), c, label_fs, th, below=True)
         return out
+
+
+def _place_labels(lines, box, occupied, w, h, fs, th):
+    """Place the complete label stack outside detections when space permits."""
+    gap = 6
+    while True:
+        sizes = [cv2.getTextSize(line, cv2.FONT_HERSHEY_SIMPLEX, fs, th) for line in lines]
+        bw = max(size[0][0] for size in sizes) + 6
+        bh = sum(size[0][1] + size[1] + 6 for size in sizes)
+        if (bw < w and bh < h) or fs <= 0.1:
+            break
+        fs *= 0.9
+    x1, y1, x2, y2 = box
+    preferred = (x1, y1 - bh - gap)
+    xs = [x1, x2 - bw, 0, w - bw - 1]
+    ys = [preferred[1], y2 + gap, 0, h - bh - 1]
+    for ox1, oy1, ox2, oy2 in occupied:
+        xs.extend((ox1 - bw - gap, ox2 + gap))
+        ys.extend((oy1 - bh - gap, oy2 + gap))
+
+    def overlap(rect, obstacle):
+        return (max(0, min(rect[2], obstacle[2]) - max(rect[0], obstacle[0]))
+                * max(0, min(rect[3], obstacle[3]) - max(rect[1], obstacle[1])))
+
+    candidates = set()
+    for x in xs:
+        for y in ys:
+            x = int(min(max(0, x), max(0, w - bw - 1)))
+            y = int(min(max(0, y), max(0, h - bh - 1)))
+            candidates.add((x, y, x + bw, y + bh))
+
+    def score(rect):
+        covered = sum(overlap(rect, obstacle) for obstacle in occupied)
+        distance = abs(rect[0] - preferred[0]) + abs(rect[1] - preferred[1])
+        return covered, distance, rect
+
+    return min(candidates, key=score), fs
 
 
 def _label(img, text, org, color, fs, th, below=False):
