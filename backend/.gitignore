@@ -5,3 +5,4 @@ data/
 runs/
 .pytest_cache/
 tests/samples/*.jpg
+!backend/weights/ppe.pt
