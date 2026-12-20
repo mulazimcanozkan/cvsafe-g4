@@ -1,0 +1,25 @@
+{
+  "total_images": 13240,
+  "source_counts": {
+    "construction_site_safety": 2776,
+    "chv": 1330,
+    "pictor_ppe": 773,
+    "hard_hat_workers": 5321,
+    "shwd": 3040
+  },
+  "split_counts": {
+    "train": 10590,
+    "val": 1984,
+    "test": 666
+  },
+  "class_instance_counts": {
+    "person": 17170,
+    "safety_cone": 3306,
+    "machinery": 5337,
+    "safety_vest": 5084,
+    "no_safety_vest": 4153,
+    "hardhat": 35322,
+    "no_hardhat": 28989,
+    "vehicle": 1617
+  }
+}

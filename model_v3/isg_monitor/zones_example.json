@@ -1,0 +1,28 @@
+{
+  "zones": [
+    {
+      "name": "Asansor Alti Tehlike Bolgesi",
+      "rule_type": "ASANSOR_ALTI",
+      "dwell_seconds": 1.0,
+      "color_bgr": [0, 0, 255],
+      "polygon_norm": [
+        [0.32, 0.55],
+        [0.68, 0.55],
+        [0.74, 0.92],
+        [0.26, 0.92]
+      ]
+    },
+    {
+      "name": "Vinc Yuk Hatti",
+      "rule_type": "VINC_YUK_ALTI",
+      "dwell_seconds": 1.5,
+      "color_bgr": [0, 140, 255],
+      "polygon_norm": [
+        [0.05, 0.60],
+        [0.25, 0.60],
+        [0.25, 0.95],
+        [0.05, 0.95]
+      ]
+    }
+  ]
+}

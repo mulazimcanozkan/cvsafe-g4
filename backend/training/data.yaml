@@ -1,14 +1,25 @@
-# Example dataset definition - edit paths to where you unzip the dataset.
-path: ../datasets/construction-ppe
-train: train/images
-val: valid/images
-test: test/images
+# Dataset definition for the PPE model trained on five public datasets (model v3).
+#
+# The dataset itself is not stored in this repository. Build it with
+# ISG_YOLO11_Colab_Training.ipynb (same folder): the notebook downloads the five
+# sources, maps their labels onto the eight classes below, removes duplicate
+# images and writes the folder layout used here. See DATASETS.md for the
+# sources, image counts and licences, and dataset_manifest.json for the counts
+# of the last build (13,240 images: 10,590 train / 1,984 val / 666 test).
+#
+# Edit "path" to the folder where the built dataset is unzipped.
+path: ../datasets/isg_13k
+train: images/train
+val: images/val
+test: images/test
 
+nc: 8
 names:
-  0: Hardhat
-  1: NO-Hardhat
-  2: Safety Vest
-  3: NO-Safety Vest
-  4: Person
+  0: person
+  1: hardhat
+  2: no_hardhat
+  3: safety_vest
+  4: no_safety_vest
   5: machinery
-  6: harness
+  6: vehicle
+  7: safety_cone

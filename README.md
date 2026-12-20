@@ -137,10 +137,12 @@ Sign in with server URL `http://localhost:8000` (e.g., `admin` / `cvsafe123`).
 ### Training the Custom PPE Model
 To replace the heuristic fallback with a custom YOLO PPE detector targeting ≥85% mAP:
 
-1. Download a YOLO-formatted PPE dataset (e.g., Construction Site Safety or SHWD).
+1. Build the dataset with `training/ISG_YOLO11_Colab_Training.ipynb` in Google Colab. It downloads five public PPE datasets and merges them into 13,240 images with eight classes; see `training/DATASETS.md` for the sources and licences.
 2. Update the dataset path in `training/data.yaml`.
 3. Run `python training/train_ppe.py --epochs 80` on a GPU machine or Colab.
 4. Place the resulting `weights/ppe.pt` file in `backend/weights/`; `/health` will report `"mode": "ppe-model"` on restart.
+
+The model trained this way (model v3) and its results are in [`model_v3/`](model_v3/README.md). The deployed model is still model v2 (15 classes, including harness), because model v3 has no harness or small-PPE classes.
 
 ## 5. Known Limitations & Next Steps
 - **Push notifications:** Currently polls every 5 seconds while the client is open; Firebase Cloud Messaging (FCM) is planned for background mobile notifications.
