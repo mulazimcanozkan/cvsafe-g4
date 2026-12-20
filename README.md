@@ -141,7 +141,7 @@ Renk tabanlı yöntem sadece başlangıç içindir. Baret takmayan ama sarı şa
 
 Sınıf adları (Hardhat, NO-Hardhat, Safety Vest, harness...) otomatik eşleştirilir.
 
-Bu yolla eğitilen model (model v3) ve sonuçları [`model_v3/`](model_v3/README.md) klasöründe. Sahada kullanılan model hâlâ model v2 (kemer, eldiven, gözlük, bot ve maske dahil 15 sınıf); model v3'te bu sınıflar olmadığı için onun yerine geçmiyor.
+Bu yolla eğitilen model (model v3) ve sonuçları [`model_v3/`](model_v3/README.md) klasöründe. Sahada kullanılan model hâlâ model v2 (kemer, eldiven, gözlük, bot ve maske dahil 15 sınıf); model v3'te bu sınıflar olmadığı için onun yerine geçmiyor. Model v2'nin eğitim notebook'u, veri setleri ve sonuçları [`model_v2/`](model_v2/README.md) klasöründe.
 
 ## 5. Bilinen sınırlar ve sonraki adımlar
 - **Bildirimler:** Uygulama açıkken 5 saniyede bir kontrol edip bildirim bandı gösteriyor. Uygulama kapalıyken bildirim için Firebase Cloud Messaging (FCM) eklenmeli.

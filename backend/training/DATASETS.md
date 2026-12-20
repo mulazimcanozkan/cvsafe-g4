@@ -39,4 +39,6 @@ The counts of the last build are also in `dataset_manifest.json`.
 
 ## Deployed model (model v2)
 
-The model used by the server (`backend/weights/ppe.pt`, not committed) has 15 classes, including harness, gloves, goggles, boots and mask. It was trained on three Roboflow datasets: Construction Site Safety v2 (6,397 images), a harness dataset v2 (1,290 images) and construction-equipment v9 (1,320 images, merged as machinery). Missing labels were filled in by model v1. Model v3 has no harness or small-PPE classes, so it does not replace model v2. Its results are in `model_v3/`.
+The model used by the server (`backend/weights/ppe.pt`) has 15 classes, including harness, gloves, goggles, boots and mask. It was trained on three Roboflow datasets: Construction Site Safety v2 (Fahim Shahriar, CC BY 4.0), a harness dataset (v2) and construction-equipment (v9, merged as machinery), 12,101 training images in total. Missing hard-hat and vest labels were filled in by model v1. The training notebook, data details and results are in [`model_v2/`](../../model_v2/README.md).
+
+Model v3 has no harness or small-PPE classes, so it does not replace model v2. Its results are in [`model_v3/`](../../model_v3/README.md).

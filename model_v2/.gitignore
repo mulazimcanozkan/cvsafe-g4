@@ -1,0 +1,2 @@
+# Root .gitignore skips notebooks; this one has no API key and is kept on purpose.
+!*.ipynb
